@@ -49,6 +49,10 @@ let js_bridge_multiplayer = {
         return bridge.multiplayer.isInviteSupported;
     },
 
+    js_bridge_multiplayer_isInviteLinkSupported: function () {
+        return !!bridge.multiplayer.isInviteLinkSupported;
+    },
+
     js_bridge_multiplayer_launchRoomId: function () {
         return CStrOrNull(bridge.multiplayer.launchRoomId);
     },
@@ -121,6 +125,16 @@ let js_bridge_multiplayer = {
         bridge.multiplayer.inviteToRoom(jsOptions)
             .then(result => {
                 {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 0, packToJson(result));
+            })
+            .catch(error => {
+                {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 1, packToJson(error && error.code));
+            })
+    },
+
+    js_bridge_multiplayer_getInviteLink: function (handler, onSuccess, onFailure) {
+        bridge.multiplayer.getInviteLink()
+            .then(link => {
+                {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 0, packToJson(link));
             })
             .catch(error => {
                 {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 1, packToJson(error && error.code));

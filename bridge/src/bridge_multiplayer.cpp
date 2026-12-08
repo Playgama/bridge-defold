@@ -50,6 +50,10 @@ int bridge::multiplayer::isInviteSupported(lua_State* L) {
     return getBoolean(L, js_bridge_multiplayer_isInviteSupported);
 }
 
+int bridge::multiplayer::isInviteLinkSupported(lua_State* L) {
+    return getBoolean(L, js_bridge_multiplayer_isInviteLinkSupported);
+}
+
 int bridge::multiplayer::launchRoomId(lua_State* L) {
     return getString(L, js_bridge_multiplayer_launchRoomId);
 }
@@ -86,6 +90,10 @@ int bridge::multiplayer::setRegion(lua_State* L) {
 
 int bridge::multiplayer::inviteToRoom(lua_State* L) {
     return makeCallbackWithOptionalJson(L, js_bridge_multiplayer_inviteToRoom, false);
+}
+
+int bridge::multiplayer::getInviteLink(lua_State* L) {
+    return makeCallback(L, js_bridge_multiplayer_getInviteLink, false);
 }
 
 int bridge::multiplayer::leaveRoom(lua_State* L) {

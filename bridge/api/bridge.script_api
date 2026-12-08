@@ -1024,6 +1024,13 @@
         - name: result
           type: boolean
 
+    - name: is_invite_link_supported
+      type: function
+      desc: Check if the platform can build a link to the current room, see get_invite_link.
+      returns:
+        - name: result
+          type: boolean
+
     - name: launch_room_id
       type: function
       desc: The room code from the invite link the game was opened with, pass it to join_room. nil when there is none or once the player has entered any room.
@@ -1127,6 +1134,17 @@
         - name: on_failure
           type: function
           desc: function(_, error), error is the code, e.g. MULTIPLAYER_ROOM_FULL
+
+    - name: get_invite_link
+      type: function
+      desc: Get a link to the current room for the game to share in any way. Whoever opens it starts the game with the room code in launch_room_id.
+      parameters:
+        - name: on_success
+          type: function
+          desc: function(_, link), link is a string
+        - name: on_failure
+          type: function
+          desc: function(_, error), error is the code, e.g. MULTIPLAYER_NOT_SUPPORTED or MULTIPLAYER_NOT_IN_ROOM
 
     - name: leave_room
       type: function

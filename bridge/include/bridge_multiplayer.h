@@ -32,6 +32,8 @@ extern "C" {
 
     bool js_bridge_multiplayer_isInviteSupported();
 
+    bool js_bridge_multiplayer_isInviteLinkSupported();
+
     char* js_bridge_multiplayer_launchRoomId();
 
     char* js_bridge_multiplayer_syncState();
@@ -67,6 +69,10 @@ extern "C" {
                                             const char* json,
                                             dmScript::LuaCallbackInfo* onSuccess,
                                             dmScript::LuaCallbackInfo* onFailure);
+
+    void js_bridge_multiplayer_getInviteLink(UniversalHandler handler,
+                                             dmScript::LuaCallbackInfo* onSuccess,
+                                             dmScript::LuaCallbackInfo* onFailure);
 
     void js_bridge_multiplayer_leaveRoom();
 

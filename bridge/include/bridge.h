@@ -179,6 +179,7 @@ namespace bridge {
         int room(lua_State* L);
         int players(lua_State* L);
         int isInviteSupported(lua_State* L);
+        int isInviteLinkSupported(lua_State* L);
         int launchRoomId(lua_State* L);
         int syncState(lua_State* L);
 
@@ -189,6 +190,7 @@ namespace bridge {
         int getRegions(lua_State* L);
         int setRegion(lua_State* L);
         int inviteToRoom(lua_State* L);
+        int getInviteLink(lua_State* L);
         int leaveRoom(lua_State* L);
 
         int setRoomOpen(lua_State* L);

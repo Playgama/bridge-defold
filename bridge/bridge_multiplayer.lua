@@ -48,6 +48,10 @@ function multiplayer.is_invite_supported()
 	return false
 end
 
+function multiplayer.is_invite_link_supported()
+	return false
+end
+
 function multiplayer.launch_room_id()
 	return nil
 end
@@ -111,6 +115,12 @@ function multiplayer.invite_to_room(options, on_success, on_failure)
 		on_failure = on_success
 		on_success = options
 	end
+	if on_failure then
+		on_failure()
+	end
+end
+
+function multiplayer.get_invite_link(on_success, on_failure)
 	if on_failure then
 		on_failure()
 	end
