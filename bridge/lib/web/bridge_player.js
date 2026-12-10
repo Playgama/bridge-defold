@@ -3,6 +3,10 @@ let js_bridge_player = {
         return bridge.player.isAuthorizationSupported;
     },
 
+    js_bridge_player_isEditProfileSupported: function () {
+        return !!bridge.player.isEditProfileSupported;
+    },
+
     js_bridge_player_isAuthorized: function () {
         return bridge.player.isAuthorized;
     },
@@ -30,6 +34,16 @@ let js_bridge_player = {
     js_bridge_player_authorize: function (handler, options, onSuccess, onFailure) {
         var jsOptions = JSON.parse(UTF8ToString(options));
         bridge.player.authorize(jsOptions)
+            .then(() => {
+                {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 0, packToJson());
+            })
+            .catch(error => {
+                {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 1, packToJson(error));
+            })
+    },
+
+    js_bridge_player_editProfile: function (handler, onSuccess, onFailure) {
+        bridge.player.editProfile()
             .then(() => {
                 {{{ makeDynCall('viiii', 'handler') }}} (onSuccess, onFailure, 0, packToJson());
             })

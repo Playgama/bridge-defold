@@ -6,6 +6,10 @@ int bridge::player::isAuthorizationSupported(lua_State* L) {
     return getBoolean(L, js_bridge_player_isAuthorizationSupported);
 }
 
+int bridge::player::isEditProfileSupported(lua_State* L) {
+    return getBoolean(L, js_bridge_player_isEditProfileSupported);
+}
+
 int bridge::player::isAuthorized(lua_State* L) {
     return getBoolean(L, js_bridge_player_isAuthorized);
 }
@@ -40,5 +44,9 @@ int bridge::player::photos(lua_State* L) {
 
 int bridge::player::authorize(lua_State* L) {
     return makeCallbackWithJson(L, js_bridge_player_authorize, false);
+}
+
+int bridge::player::editProfile(lua_State* L) {
+    return makeCallback(L, js_bridge_player_editProfile, false);
 }
 #endif

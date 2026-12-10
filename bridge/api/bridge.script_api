@@ -356,6 +356,13 @@
         - name: result
           type: boolean
 
+    - name: is_edit_profile_supported
+      type: function
+      desc: Check if the platform can open its profile editor where the player changes name and avatar, see edit_profile.
+      returns:
+        - name: result
+          type: boolean
+
     - name: is_authorized
       type: function
       desc: Verify if the player is currently authorized on the platform. This allows you to enable personalized features, such as saving high scores or providing user-specific content.
@@ -410,6 +417,17 @@
         - name: on_failure
           type: function
           desc: function(_, error)
+
+    - name: edit_profile
+      type: function
+      desc: Open the platform profile editor. on_success is called once the player saved, name and photos already hold the new values.
+      parameters:
+        - name: on_success
+          type: function
+          desc: function(_)
+        - name: on_failure
+          type: function
+          desc: function(_, error), called when unsupported, cancelled or failed
 
 
 

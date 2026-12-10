@@ -7,6 +7,8 @@
 extern "C" {
     bool js_bridge_player_isAuthorizationSupported();
 
+    bool js_bridge_player_isEditProfileSupported();
+
     bool js_bridge_player_isAuthorized();
 
     bool js_bridge_player_isGuest();
@@ -23,6 +25,10 @@ extern "C" {
                                     const char* json,
                                     dmScript::LuaCallbackInfo* onSuccess,
                                     dmScript::LuaCallbackInfo* onFailure);
+
+    void js_bridge_player_editProfile(UniversalHandler handler,
+                                      dmScript::LuaCallbackInfo* onSuccess,
+                                      dmScript::LuaCallbackInfo* onFailure);
 }
 
 #endif

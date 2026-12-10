@@ -72,6 +72,7 @@ namespace bridge {
 
     namespace player {
         int isAuthorizationSupported(lua_State* L);
+        int isEditProfileSupported(lua_State* L);
         int isAuthorized(lua_State* L);
         int isGuest(lua_State* L);
         int id(lua_State* L);
@@ -79,6 +80,7 @@ namespace bridge {
         int extra(lua_State* L);
         int photos(lua_State* L);
         int authorize(lua_State* L);
+        int editProfile(lua_State* L);
     } // namespace player
 
     namespace social {

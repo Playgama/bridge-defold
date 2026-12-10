@@ -81,9 +81,11 @@ static const luaL_reg player_methods[] = {
     { "extra", bridge::player::extra },
     { "photos", bridge::player::photos },
     { "is_authorization_supported", bridge::player::isAuthorizationSupported },
+    { "is_edit_profile_supported", bridge::player::isEditProfileSupported },
     { "is_authorized", bridge::player::isAuthorized },
     { "is_guest", bridge::player::isGuest },
     { "authorize", bridge::player::authorize },
+    { "edit_profile", bridge::player::editProfile },
     { 0, 0 }
 };
 
