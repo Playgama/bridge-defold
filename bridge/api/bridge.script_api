@@ -1069,7 +1069,7 @@
       parameters:
         - name: options
           type: table
-          desc: Optional (may be omitted) { maxPlayers, isVisible (default false), isOpen (default true), filter (lets quick match and filtered room lists find a visible room), properties, playerName, playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
+          desc: Optional (may be omitted) { maxPlayers, isVisible (default false), isOpen (default true), filter (lets quick match and filtered room lists find a visible room), properties, playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
         - name: on_success
           type: function
           desc: function(_, room_id)
@@ -1085,7 +1085,7 @@
           type: string
         - name: options
           type: table
-          desc: Optional (may be omitted) { playerName, playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
+          desc: Optional (may be omitted) { playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
         - name: on_success
           type: function
           desc: function(_)
@@ -1099,7 +1099,7 @@
       parameters:
         - name: options
           type: table
-          desc: Optional (may be omitted) { maxPlayers, filter, properties, playerName, playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
+          desc: Optional (may be omitted) { maxPlayers, filter, properties, playerProperties, syncState (true or { updatesPerSecond }, see set_sync_state) }.
         - name: on_success
           type: function
           desc: function(_, room_id)
