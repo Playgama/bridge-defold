@@ -7,7 +7,8 @@ const Type = {
 };
 
 function packToJson(data) {
-  if (data) {
+  // false, 0 and "" are valid values
+  if (data !== undefined && data !== null) {
     let obj = { data: data };
     return stringToNewUTF8(JSON.stringify(obj));
   }
